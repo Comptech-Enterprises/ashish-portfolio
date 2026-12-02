@@ -62,6 +62,12 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
     <html lang="en" className={`${cormorant.variable} ${manrope.variable}`} suppressHydrationWarning>
       <head>
         <meta name="google-site-verification" content="FJUl4Clq0fpb79UYj38LAZ9_qaB--TBb2UaPny-DFMc" />
+        <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-WZ4P8BBZ" />
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());`,
+          }}
+        />
         <meta name="darkreader-lock" content="" />
         <meta name="color-scheme" content="dark" />
         <meta name="theme-color" content="#0B0B0C" />
