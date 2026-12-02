@@ -61,6 +61,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
   return (
     <html lang="en" className={`${cormorant.variable} ${manrope.variable}`} suppressHydrationWarning>
       <head>
+        <meta name="google-site-verification" content="FJUl4Clq0fpb79UYj38LAZ9_qaB--TBb2UaPny-DFMc" />
         <meta name="darkreader-lock" content="" />
         <meta name="color-scheme" content="dark" />
         <meta name="theme-color" content="#0B0B0C" />
