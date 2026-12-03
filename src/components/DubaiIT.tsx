@@ -54,8 +54,8 @@ export default function DubaiIT() {
           <div className="dubai-it__compare">
             <Reveal variant="scale" delay={200}>
               <ImageCompare
-                before="/images/dubai-old.jpg"
-                after="/images/dubai-new.jpg"
+                before="/images/dubai-old.webp"
+                after="/images/dubai-new.webp"
                 beforeLabel="2003"
                 afterLabel="Today"
               />

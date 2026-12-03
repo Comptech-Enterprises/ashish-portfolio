@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Cormorant_Garamond, Manrope } from "next/font/google";
+import Script from "next/script";
 import "./globals.css";
 
 const cormorant = Cormorant_Garamond({
@@ -62,12 +63,6 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
     <html lang="en" className={`${cormorant.variable} ${manrope.variable}`} suppressHydrationWarning>
       <head>
         <meta name="google-site-verification" content="FJUl4Clq0fpb79UYj38LAZ9_qaB--TBb2UaPny-DFMc" />
-        <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-WZ4P8BBZ" />
-        <script
-          dangerouslySetInnerHTML={{
-            __html: `window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-VWWC4ZMB3R');`,
-          }}
-        />
         <meta name="darkreader-lock" content="" />
         <meta name="color-scheme" content="dark" />
         <meta name="theme-color" content="#0B0B0C" />
@@ -76,7 +71,11 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
       </head>
-      <body suppressHydrationWarning>{children}</body>
+      <body suppressHydrationWarning>
+        {children}
+        <Script id="gtm-init" strategy="lazyOnload">{`window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-VWWC4ZMB3R');`}</Script>
+        <Script src="https://www.googletagmanager.com/gtm.js?id=GTM-WZ4P8BBZ" strategy="lazyOnload" />
+      </body>
     </html>
   );
 }
