@@ -2,6 +2,7 @@ import dynamic from "next/dynamic";
 import Preloader from "@/components/Preloader";
 import Navbar from "@/components/Navbar";
 import About from "@/components/About";
+import { FAQS } from "@/lib/content";
 
 const ScrollFx = dynamic(() => import("@/components/ScrollFx"));
 const PointerFx = dynamic(() => import("@/components/PointerFx"));
@@ -12,12 +13,27 @@ const Properties = dynamic(() => import("@/components/Properties"));
 const DubaiIT = dynamic(() => import("@/components/DubaiIT"));
 const Community = dynamic(() => import("@/components/Community"));
 const Contact = dynamic(() => import("@/components/Contact"));
+const Faq = dynamic(() => import("@/components/Faq"));
 const Footer = dynamic(() => import("@/components/Footer"));
 const AshishGPT = dynamic(() => import("@/components/AshishGPT"));
+
+const faqJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: FAQS.map(({ question, answer }) => ({
+    "@type": "Question",
+    name: question,
+    acceptedAnswer: { "@type": "Answer", text: answer },
+  })),
+};
 
 export default function Home() {
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd).replace(/</g, "\\u003c") }}
+      />
       <Preloader />
       <ScrollFx />
       <PointerFx />
@@ -36,6 +52,7 @@ export default function Home() {
         <Properties />
         <DubaiIT />
         <Community />
+        <Faq />
         <Contact />
       </main>
       <Footer />

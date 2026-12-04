@@ -83,3 +83,31 @@ export const VIDEOS = [
   { title: "Al Maktoum Airport Expansion", src: "https://pub-c1e7d07d1d1e4bafa7718ed601c0bf59.r2.dev/videos/al-maktoum-airport.mp4" },
   { title: "KYA & KYD", src: "https://pub-c1e7d07d1d1e4bafa7718ed601c0bf59.r2.dev/videos/reel-instagram-2.mp4" },
 ];
+
+export type FaqItem = {
+  question: string;
+  answer: string;
+};
+
+export const FAQS: FaqItem[] = [
+  {
+    question: "Who is Ashish Lalwani, Dubai real estate advisor?",
+    answer:
+      "Ashish Lalwani is General Manager of VIBGYOR Real Estate LLC, advising families, NRIs, HNIs and international investors on residential, commercial and investment property across six Dubai communities. A Dubai real estate advisor with 23+ years of experience, he arrived in 2003.",
+  },
+  {
+    question: "How do I book a private property consultation with Ashish Lalwani?",
+    answer:
+      "A private consultation with Ashish Lalwani is requested by email to ashish@vibgyorrealestate.com or WhatsApp to +971 50 436 1285. Clients share five details: budget, purchase goal, preferred Dubai communities, off-plan or ready preference and country of residence.",
+  },
+  {
+    question: "What rental yield and ROI can Dubai property investors expect in 2026?",
+    answer:
+      "Dubai apartments typically yield 5% to 8% gross annually. Ashish Lalwani’s late-2026 estimates: JVC 8.2%, Business Bay 7.1%, Dubai Hills 6.9%, Dubai Marina 6.8%, Downtown 5.6%, Palm Jumeirah 5.3%. Service charges and vacancy often cut net yield by 1.5 to 2.5 points.",
+  },
+  {
+    question: "What is VIBGYOR Real Estate in Dubai?",
+    answer:
+      "VIBGYOR Real Estate LLC is a Dubai brokerage (RERA ORN 1881) formed in 2010 as Jain Homes Real Estate and rebranded in February 2017. It offers residential and commercial sales, leasing and investment advisory from offices in Motor City, Barsha Heights and Arjan.",
+  },
+];
