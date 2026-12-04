@@ -525,3 +525,26 @@ html[data-ready] .loader{pointer-events:none}
 .gpt__list-item{position:relative;padding-left:16px;line-height:1.55}
 .gpt__list-item::before{content:"•";position:absolute;left:2px;color:var(--gold);font-weight:bold}
 .gpt__bold{color:#fff;font-weight:700}
+
+/* ---------- FAQ ---------- */
+.faq__grid{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(40px,6vw,96px);align-items:start}
+.faq__intro{position:sticky;top:120px}
+.faq .h2{font-size:clamp(2.2rem,4.8vw,4rem)}
+.faq__item{border-bottom:1px solid rgba(0,0,0,.1)}
+.faq__item:first-child{border-top:1px solid rgba(0,0,0,.1)}
+.faq__question{display:flex;align-items:center;justify-content:space-between;gap:24px;width:100%;padding:26px 0;background:none;border:0;cursor:pointer;text-align:left;font-family:var(--serif);font-size:clamp(1.3rem,2.2vw,1.65rem);font-weight:600;line-height:1.25;color:var(--text);transition:color .3s ease}
+.faq__question:hover,.faq__item.is-open .faq__question{color:var(--gold-ink)}
+.faq__question:focus-visible{outline:2px solid var(--gold);outline-offset:4px;border-radius:4px}
+.faq__icon{position:relative;flex:0 0 40px;height:40px;border-radius:50%;background:#fff;border:1px solid rgba(183,155,111,.35);color:var(--gold-ink);transition:background .3s ease,border-color .3s ease,transform .5s var(--ease)}
+.faq__icon::before,.faq__icon::after{content:"";position:absolute;left:50%;top:50%;width:12px;height:1.5px;margin:-.75px 0 0 -6px;background:currentColor}
+.faq__icon::after{transform:rotate(90deg);transition:transform .5s var(--ease)}
+.faq__question:hover .faq__icon{border-color:var(--gold);background:rgba(183,155,111,.08)}
+.faq__item.is-open .faq__icon{border-color:var(--gold);transform:rotate(180deg)}
+.faq__item.is-open .faq__icon::after{transform:rotate(0deg)}
+.faq__panel{display:grid;grid-template-rows:0fr;transition:grid-template-rows .5s var(--ease)}
+.faq__item.is-open .faq__panel{grid-template-rows:1fr}
+.faq__answer{overflow:hidden}
+.faq__answer p{max-width:64ch;padding:0 64px 28px 0;font-size:1.02rem;line-height:1.75;color:rgba(0,0,0,.72);opacity:0;transition:opacity .4s ease}
+.faq__item.is-open .faq__answer p{opacity:1}
+@media(max-width:900px){.faq__grid{grid-template-columns:1fr;gap:32px}.faq__intro{position:static}}
+@media(max-width:480px){.faq__question{gap:16px;padding:20px 0;font-size:1.2rem}.faq__icon{flex-basis:34px;height:34px}.faq__answer p{padding:0 0 22px;font-size:.95rem}}
