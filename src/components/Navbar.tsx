@@ -4,8 +4,10 @@ import Image from "next/image";
 import { useEffect, useState } from "react";
 import { NAV } from "@/lib/content";
 
-export default function Navbar() {
+/** `base` prefixes in-page anchors so they resolve to the homepage when the navbar is used on other routes. */
+export default function Navbar({ base = "" }: { base?: string }) {
   const [open, setOpen] = useState(false);
+  const href = (h: string) => (h.startsWith("#") ? `${base}${h}` : h);
 
   useEffect(() => {
     document.body.classList.toggle("menu-open", open);
@@ -19,7 +21,7 @@ export default function Navbar() {
   return (
     <>
       <header className="nav" id="nav">
-        <a href="#top" className="nav__logo" aria-label="Proud BNI Member">
+        <a href={href("#top")} className="nav__logo" aria-label="Proud BNI Member">
           <Image
             src="/assets/bni.png"
             alt="Proud BNI Member"
@@ -31,13 +33,13 @@ export default function Navbar() {
         </a>
         <nav className="nav__links">
           {NAV.map((n) => (
-            <a key={n.href} href={n.href}>
+            <a key={n.href} href={href(n.href)}>
               {n.label}
             </a>
           ))}
         </nav>
         <div className="nav__cta">
-          <a href="#contact" className="btn btn--sm" data-magnet>
+          <a href={href("#contact")} className="btn btn--sm" data-magnet>
             <span>Let’s talk</span>
           </a>
           <a href="/" className="btn btn--sm btn--outline" data-magnet>
@@ -56,7 +58,7 @@ export default function Navbar() {
       </header>
       <div className="menu" aria-hidden={!open}>
         {[...NAV, { href: "#contact", label: "Contact" }].map((n) => (
-          <a key={n.href} href={n.href} onClick={() => setOpen(false)}>
+          <a key={n.href} href={href(n.href)} onClick={() => setOpen(false)}>
             {n.label}
           </a>
         ))}

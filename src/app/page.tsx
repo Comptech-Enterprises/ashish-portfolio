@@ -13,6 +13,7 @@ const Properties = dynamic(() => import("@/components/Properties"));
 const DubaiIT = dynamic(() => import("@/components/DubaiIT"));
 const Community = dynamic(() => import("@/components/Community"));
 const Contact = dynamic(() => import("@/components/Contact"));
+const Insights = dynamic(() => import("@/components/Insights"));
 const Faq = dynamic(() => import("@/components/Faq"));
 const Footer = dynamic(() => import("@/components/Footer"));
 const AshishGPT = dynamic(() => import("@/components/AshishGPT"));
@@ -52,6 +53,7 @@ export default function Home() {
         <Properties />
         <DubaiIT />
         <Community />
+        <Insights />
         <Faq />
         <Contact />
       </main>

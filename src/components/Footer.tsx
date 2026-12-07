@@ -1,4 +1,5 @@
-export default function Footer() {
+/** `base` prefixes in-page anchors so they resolve to the homepage when the footer is used on other routes. */
+export default function Footer({ base = "" }: { base?: string }) {
   const currentYear = new Date().getFullYear();
 
   return (
@@ -65,14 +66,15 @@ export default function Footer() {
           <div className="footer__col">
             <h4>Quick Links</h4>
             <ul className="footer__nav-list">
-              <li><a href="#about">About Ashish</a></li>
-              <li><a href="#services">Advisory Services</a></li>
-              <li><a href="#areas">Prime Communities</a></li>
-              <li><a href="#search">Ask AshishGPT</a></li>
-              <li><a href="#dubai-it">Dubai IT</a></li>
-              <li><a href="#community">Market Walkthroughs</a></li>
-              <li><a href="#faq">FAQs</a></li>
-              <li><a href="#contact">Direct Contact</a></li>
+              <li><a href={`${base}#about`}>About Ashish</a></li>
+              <li><a href={`${base}#services`}>Advisory Services</a></li>
+              <li><a href={`${base}#areas`}>Prime Communities</a></li>
+              <li><a href={`${base}#search`}>Ask AshishGPT</a></li>
+              <li><a href={`${base}#dubai-it`}>Dubai IT</a></li>
+              <li><a href={`${base}#community`}>Market Walkthroughs</a></li>
+              <li><a href={`${base}#insights`}>Advisory Insights</a></li>
+              <li><a href={`${base}#faq`}>FAQs</a></li>
+              <li><a href={`${base}#contact`}>Direct Contact</a></li>
             </ul>
             <div style={{ marginTop: "24px" }}>
               <span className="footer__contact-label" style={{ display: "block", marginBottom: "8px" }}>

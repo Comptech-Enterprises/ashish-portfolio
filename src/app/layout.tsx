@@ -58,9 +58,12 @@ const jsonLd = {
   },
 };
 
+/** Browser back/forward restores scroll itself; flag it so the smooth-scroll CSS doesn't animate the restore from the top. Capture phase so it runs before Next re-renders. */
+const historyNavScript = `addEventListener("popstate",function(){var r=document.documentElement;r.setAttribute("data-history-nav","");setTimeout(function(){r.removeAttribute("data-history-nav")},1000)},true)`;
+
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" className={`${cormorant.variable} ${manrope.variable}`} suppressHydrationWarning>
+    <html lang="en" data-scroll-behavior="smooth" className={`${cormorant.variable} ${manrope.variable}`} suppressHydrationWarning>
       <head>
         <meta name="google-site-verification" content="FJUl4Clq0fpb79UYj38LAZ9_qaB--TBb2UaPny-DFMc" />
         <meta name="darkreader-lock" content="" />
@@ -70,6 +73,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
+        <script dangerouslySetInnerHTML={{ __html: historyNavScript }} />
       </head>
       <body suppressHydrationWarning>
         {children}
