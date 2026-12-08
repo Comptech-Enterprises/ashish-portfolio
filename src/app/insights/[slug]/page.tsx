@@ -37,21 +37,21 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
   const url = insightUrl(insight.slug);
   const image = { url: insightImageUrl(insight), width: 1200, height: 675, alt: insight.imageAlt };
   return {
-    title: insight.title,
+    title: insight.metaTitle,
     description: insight.description,
     alternates: { canonical: url },
     robots: { index: true, follow: true },
     openGraph: {
       type: "article",
       url,
-      title: insight.title,
+      title: insight.metaTitle,
       description: insight.description,
       publishedTime: insight.datePublished,
       modifiedTime: insight.dateModified,
       authors: [INSIGHT_AUTHOR.name],
       images: [image],
     },
-    twitter: { card: "summary_large_image", title: insight.title, description: insight.description, images: [image.url] },
+    twitter: { card: "summary_large_image", title: insight.metaTitle, description: insight.description, images: [image.url] },
   };
 }
 
@@ -92,7 +92,7 @@ export default async function InsightPage({ params }: { params: Promise<Params> 
   const insight = getInsight((await params).slug);
   if (!insight) notFound();
 
-  const related = INSIGHTS.filter((i) => i.slug !== insight.slug);
+  const related = insight.related.map(getInsight).filter((i): i is Insight => i !== undefined);
 
   return (
     <>
@@ -120,7 +120,8 @@ export default async function InsightPage({ params }: { params: Promise<Params> 
           <header>
             <p className="eyebrow">{insight.category}</p>
             <h1 className="article__title">{insight.title}</h1>
-            <p className="lead">{insight.description}</p>
+            <p className="lead">{insight.intro}</p>
+            {insight.note && <p className="article__caveat">{insight.note}</p>}
             <p className="article__meta">
               <span>By <strong>{INSIGHT_AUTHOR.name}</strong>, {INSIGHT_AUTHOR.byline}</span>
               <span>
@@ -184,7 +185,7 @@ export default async function InsightPage({ params }: { params: Promise<Params> 
 
         <section className="wrap article__wrap article__related" aria-labelledby="related-title">
           <h2 id="related-title" className="article__related-title">Related articles</h2>
-          <div className="insights__grid insights__grid--two">
+          <div className="insights__grid insights__grid--related">
             {related.map((item) => (
               <InsightCard key={item.slug} insight={item} />
             ))}
