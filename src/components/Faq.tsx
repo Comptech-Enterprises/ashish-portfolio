@@ -5,7 +5,7 @@ import { FAQS } from "@/lib/content";
 import Reveal from "./Reveal";
 
 export default function Faq() {
-  const [openIndex, setOpenIndex] = useState<number | null>(0);
+  const [openIndex, setOpenIndex] = useState<number | null>(null);
   const baseId = useId();
 
   return (
