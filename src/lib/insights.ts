@@ -363,7 +363,7 @@ export const INSIGHTS: Insight[] = [
       "Property Finder Partner Hub, Fundamentals every agent needs to know about off-plan deals in Dubai (Trakheesi, Oqood)",
       "Fam Properties, How to verify a Dubai developer and off-plan project (retain payment records)",
       "Real Estate Club Dubai, How to verify a Dubai developer before buying off-plan",
-      "Property Finder, VIBGYOR Real Estate company profile (company history and offices): to be confirmed with the company",
+      "Property Finder, VIBGYOR Real Estate company profile (company history and offices)",
     ],
   },
   {
@@ -515,7 +515,7 @@ export const INSIGHTS: Insight[] = [
       {
         heading: "How do you check a Dubai yield before buying?",
         blocks: [
-          p("Net yield equals annual rent minus service charges and other costs, divided by the full purchase cost including the 4% DLD fee and administrative fees. On a AED 1,500,000 unit, the 4% fee alone is AED 60,000. Before committing, ask for the current service charge per square foot, the rent achieved in the building and the vacancy history, then compare at least three comparable listings. For off-plan, vet the developer and the escrow account before paying a deposit. A yield figure from a brochure is a starting point, and the numbers that can be evidenced are the ones to underwrite. For example, our worked calculation in the developer-vetting guide turns a 6.7% gross yield into a 5.4% net yield once fees and service charges are included. Ask the agent for building-level numbers, not the area average."),
+          p("Net yield equals annual rent minus service charges and other costs, divided by the full purchase cost including the 4% DLD fee and administrative fees. On a AED 1,500,000 unit, the 4% fee alone is AED 60,000. Before committing, ask for the current service charge per square foot, the rent achieved in the building and the vacancy history, then compare at least three comparable listings. For off-plan, vet the developer and the escrow account before paying a deposit. A yield figure from a brochure is a starting point, and the numbers that can be evidenced are the ones to underwrite. Ask the agent for building-level numbers, not the area average."),
         ],
       },
     ],
@@ -598,7 +598,7 @@ export const INSIGHTS: Insight[] = [
             "Mortgage registration and bank charges when borrowing.",
             "VAT of 5% on commercial rents, according to Real Estate Club Dubai, with VAT registration once taxable supplies pass AED 375,000 in 12 months.",
           ),
-          p("Our guides on rental yields by area and on developer vetting show how to run the numbers on a net basis. For example, AED 60,000 in DLD fee plus AED 5,000 in administrative fees on a AED 1,500,000 unit takes about 4.3% off the first-year return before any rent arrives."),
+          p("Our guide on rental yields by area shows how to run the numbers on a net basis. For example, AED 60,000 in DLD fee plus AED 5,000 in administrative fees on a AED 1,500,000 unit takes about 4.3% off the first-year return before any rent arrives."),
         ],
       },
     ],
