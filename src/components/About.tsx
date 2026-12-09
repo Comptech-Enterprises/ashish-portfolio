@@ -2,13 +2,14 @@ import fs from "node:fs";
 import path from "node:path";
 import Image from "next/image";
 import Reveal from "./Reveal";
+import ApproachVideo from "./ApproachVideo";
 
 export default function About() {
   const hasPhoto = fs.existsSync(path.join(process.cwd(), "public/assets/ashish.webp"));
   return (
     <section className="about section" id="about">
       <div className="wrap about__grid">
-        <Reveal variant="mask" className="about__portrait">
+        <div className="about__portrait">
           <div className="portrait">
             <div className="portrait__fallback"><span>AL</span></div>
             {hasPhoto && (
@@ -17,7 +18,8 @@ export default function About() {
                 alt="Ashish Lalwani"
                 fill
                 priority
-                sizes="(max-width:860px) 100vw, 45vw"
+                fetchPriority="high"
+                sizes="(max-width:860px) 100vw, 420px"
                 style={{ objectFit: "cover", zIndex: 2 }}
               />
             )}
@@ -30,7 +32,7 @@ export default function About() {
             </svg>
             <b>✦</b>
           </div>
-        </Reveal>
+        </div>
         <div className="about__text">
           <Reveal><p className="eyebrow">About Ashish</p></Reveal>
           <Reveal delay={100}>
@@ -46,31 +48,27 @@ export default function About() {
               <li><b>I don&apos;t chase</b> transactions. I stand for trust, calm, and long-term guidance.</li>
             </ul>
           </Reveal>
-          <Reveal delay={250}>
-            <div className="formula">
-              <p className="eyebrow">My approach</p>
-              <div className="formula__steps"><span>Right Property</span><i>→</i><span>Right Reason</span><i>→</i><span>Right Time</span></div>
-              <p>If it doesn&apos;t pass all three, it doesn&apos;t go to my clients.</p>
-            </div>
-          </Reveal>
-          <Reveal delay={300}>
-            <p>One moment early in my career shaped everything: I waited outside a site office for hours for a client who never came. That day I realised two truths: no one owes you their trust, and once someone gives it to you, you protect it with everything you have. That&apos;s the standard I hold myself to.</p>
-          </Reveal>
-          <Reveal delay={350}>
-            <p>Whether you&apos;re upgrading your home, building your first investment, or quietly expanding your portfolio from India, Africa, the UK, or anywhere in the world, my role is to remove the guesswork.</p>
-          </Reveal>
-          <Reveal delay={400}>
-            <blockquote className="pull">
-              <span>Clarity over confusion.</span>
-              <span>Confidence over pressure.</span>
-              <span>A <em>blessing,</em> not a gamble.</span>
-            </blockquote>
-          </Reveal>
-          <Reveal delay={450}>
-            <p>Five years from now, my goal is simple: a business that grows because of the values I built into it, even when I&apos;m not in the room.</p>
-            <p className="about__close">If you want a calm, discreet advisor who treats your decision like his own, I&apos;m here to guide you.</p>
-          </Reveal>
         </div>
+      </div>
+      <div className="wrap">
+        <Reveal delay={250}>
+          <div className="about__approach">
+            <div className="about__approach-text">
+              <p>One moment early in my career shaped everything: I waited outside a site office for hours for a client who never came. That day I realised two truths: no one owes you their trust, and once someone gives it to you, you protect it with everything you have. That&apos;s the standard I hold myself to.</p>
+              <p>Whether you&apos;re upgrading your home, building your first investment, or quietly expanding your portfolio from India, Africa, the UK, or anywhere in the world, my role is to remove the guesswork.</p>
+              <blockquote className="pull">
+                <span>Clarity over confusion.</span>
+                <span>Confidence over pressure.</span>
+                <span>A <em>blessing,</em> not a gamble.</span>
+              </blockquote>
+            </div>
+            <ApproachVideo src="https://pub-c1e7d07d1d1e4bafa7718ed601c0bf59.r2.dev/videos/approach.mp4" />
+          </div>
+        </Reveal>
+        <Reveal delay={450}>
+          <p>Five years from now, my goal is simple: a business that grows because of the values I built into it, even when I&apos;m not in the room.</p>
+          <p className="about__close">If you want a calm, discreet advisor who treats your decision like his own, I&apos;m here to guide you.</p>
+        </Reveal>
       </div>
     </section>
   );
