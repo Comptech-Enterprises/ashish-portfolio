@@ -6,5 +6,10 @@ next-env.d.ts
 .env.local
 .env*.local
 .env.*
+!.env.example
 cloudflared.exe
 *.log
+.claude/
+.wrangler/
+data/
+brag-output/
