@@ -508,11 +508,14 @@ html[data-ready] .loader{pointer-events:none}
 
 /* ---------- AshishGPT floating launcher ---------- */
 .gptfab{position:fixed;right:22px;bottom:22px;z-index:150;display:flex;flex-direction:column;align-items:flex-end;gap:12px;text-decoration:none}
-.gptfab__btn{display:inline-flex;align-items:center;gap:10px;padding:14px 22px;border-radius:999px;background:linear-gradient(120deg,#8A6B3E,#D6C3A0 40%,#B79B6F 70%,#8A6B3E);background-size:220% 100%;color:#000;font-weight:800;font-size:.9rem;letter-spacing:.04em;border:2px solid #000;animation:gptglow 2.6s ease-in-out infinite,gptsheen 4s ease-in-out infinite alternate;transition:transform .25s var(--ease)}
+.gptfab__btn{display:inline-flex;align-items:center;gap:10px;padding:14px 22px;border-radius:999px;position:relative;isolation:isolate;background:linear-gradient(120deg,#8A6B3E,#D6C3A0 40%,#B79B6F 70%,#8A6B3E) 0% 50%/220% 100%;box-shadow:0 0 0 2px rgba(214,195,160,.7),0 12px 28px rgba(0,0,0,.35),0 0 18px rgba(214,195,160,.45);color:#000;font-weight:800;font-size:.9rem;letter-spacing:.04em;border:2px solid #000;transition:transform .25s var(--ease)}
+.gptfab__btn::before,.gptfab__btn::after{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;opacity:0}
+.gptfab__btn::before{inset:-2px;box-shadow:0 0 0 7px rgba(214,195,160,.18),0 14px 32px rgba(0,0,0,.4),0 0 36px rgba(214,195,160,.85);animation:gptglow 2.6s ease-in-out infinite}
+.gptfab__btn::after{background:linear-gradient(120deg,#8A6B3E,#D6C3A0 40%,#B79B6F 70%,#8A6B3E) 100% 50%/220% 100%;animation:gptsheen 4s ease-in-out infinite alternate}
 .gptfab:hover .gptfab__btn,.gptfab:focus-visible .gptfab__btn{transform:scale(1.07)}
 .gptfab__icon{animation:spin 9s linear infinite}
-@keyframes gptglow{0%,100%{box-shadow:0 0 0 2px rgba(214,195,160,.7),0 12px 28px rgba(0,0,0,.35),0 0 18px rgba(214,195,160,.45)}50%{box-shadow:0 0 0 7px rgba(214,195,160,.18),0 14px 32px rgba(0,0,0,.4),0 0 36px rgba(214,195,160,.85)}}
-@keyframes gptsheen{from{background-position:0% 50%}to{background-position:100% 50%}}
+@keyframes gptglow{50%{opacity:1}}
+@keyframes gptsheen{to{opacity:1}}
 .gptfab__cloud{position:relative;margin-right:8px;background:#fff;color:#111;border:1px solid rgba(183,155,111,.55);border-radius:16px;padding:9px 14px;font-size:.8rem;font-weight:700;white-space:nowrap;box-shadow:0 8px 24px rgba(0,0,0,.18);animation:gptbob 3s ease-in-out infinite}
 .gptfab__cloud::after{content:"";position:absolute;bottom:-6px;right:34px;width:12px;height:12px;background:#fff;border-right:1px solid rgba(183,155,111,.55);border-bottom:1px solid rgba(183,155,111,.55);transform:rotate(45deg)}
 @keyframes gptbob{50%{transform:translateY(-5px)}}
