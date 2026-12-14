@@ -97,6 +97,7 @@ export default function Community() {
                       alt={post.title}
                       fill
                       sizes="(max-width: 350px) 100vw, (max-width: 640px) 50vw, (max-width: 1024px) 33vw, 280px"
+                      quality={60}
                       className="insta-card__img"
                       style={{ objectFit: "cover" }}
                     />

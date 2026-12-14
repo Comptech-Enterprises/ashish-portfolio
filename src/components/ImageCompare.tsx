@@ -60,9 +60,9 @@ export default function ImageCompare({
       onMouseDown={onDown}
       onTouchStart={onDown}
     >
-      <img src={after} alt={afterLabel} className="img-compare__after" draggable={false} />
+      <img src={after} alt={afterLabel} className="img-compare__after" draggable={false} loading="lazy" decoding="async" />
       <div className="img-compare__before" style={{ clipPath: `inset(0 ${100 - position}% 0 0)` }}>
-        <img src={before} alt={beforeLabel} draggable={false} />
+        <img src={before} alt={beforeLabel} draggable={false} loading="lazy" decoding="async" />
       </div>
       <div className="img-compare__slider" style={{ left: `${position}%` }}>
         <div className="img-compare__line" />
