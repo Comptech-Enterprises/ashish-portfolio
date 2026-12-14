@@ -60,6 +60,7 @@ export default function ApproachVideo({ src }: { src: string }) {
         loop
         playsInline
         preload="none"
+        aria-hidden="true"
       />
       <button
         type="button"
