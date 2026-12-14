@@ -23,7 +23,7 @@ const DEVELOPER_PARTNERS: LogoItem[] = [
       <div className="dev-partner-badge" title="Nakheel">
         <Image
           src="/assets/developers/nakheel.svg"
-          alt="Nakheel"
+          alt=""
           width={32}
           height={28}
           className="dev-partner-badge__logo"
