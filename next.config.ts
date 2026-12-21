@@ -30,7 +30,8 @@ const securityHeaders = [
 const nextConfig: NextConfig = {
   output: "standalone",
   experimental: { inlineCss: true },
-  images: { qualities: [60, 75] },
+  // 512 fills the gap between 384 and 640, so ~270px cards on 2x screens no longer download 640px files.
+  images: { qualities: [60, 75], imageSizes: [32, 48, 64, 96, 128, 256, 384, 512] },
   allowedDevOrigins: ["*.trycloudflare.com", "*.loca.lt", "*.lhr.life"],
   // /_next/static/* is already served `public, max-age=31536000, immutable` by Next.
   // /images/* keeps its filenames across edits, so it gets a long but not immutable lifetime.

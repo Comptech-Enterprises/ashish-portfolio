@@ -160,6 +160,7 @@ export default function Areas() {
             alt={area.name}
             fill
             sizes="(max-width: 768px) 260px, 320px"
+            quality={60}
             style={{ objectFit: "cover" }}
           />
           <div className="area-card-loop__gradient" />
