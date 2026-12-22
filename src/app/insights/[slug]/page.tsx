@@ -59,6 +59,7 @@ const jsonScript = (data: object) => ({ __html: JSON.stringify(data).replace(/</
 
 function structuredData(insight: Insight) {
   const url = insightUrl(insight.slug);
+  const citations = insight.sources.flatMap((source) => (typeof source === "string" ? [] : [source.url]));
   const blogPosting = {
     "@context": "https://schema.org",
     "@type": "BlogPosting",
@@ -75,6 +76,7 @@ function structuredData(insight: Insight) {
       worksFor: { "@type": "Organization", name: INSIGHT_AUTHOR.organization },
     },
     publisher: { "@type": "Organization", name: INSIGHT_AUTHOR.organization, url: SITE_URL },
+    ...(citations.length > 0 && { citation: citations }),
   };
   const faqPage = {
     "@context": "https://schema.org",
@@ -145,10 +147,34 @@ export default async function InsightPage({ params }: { params: Promise<Params> 
             {insight.sections.map((section) => (
               <section key={section.heading}>
                 <h2>{section.heading}</h2>
-                {section.blocks.map((block, i) =>
-                  block.kind === "p" ? (
-                    <p key={i}>{block.text}</p>
-                  ) : (
+                {section.blocks.map((block, i) => {
+                  if (block.kind === "p") return <p key={i}>{block.text}</p>;
+                  if (block.kind === "table") {
+                    return (
+                      <div key={i} className="article__table">
+                        <table>
+                          <thead>
+                            <tr>
+                              {block.headers.map((header) => (
+                                <th key={header} scope="col">{header}</th>
+                              ))}
+                            </tr>
+                          </thead>
+                          <tbody>
+                            {block.rows.map(([label, ...cells]) => (
+                              <tr key={label}>
+                                <th scope="row">{label}</th>
+                                {cells.map((cell, j) => (
+                                  <td key={j}>{cell}</td>
+                                ))}
+                              </tr>
+                            ))}
+                          </tbody>
+                        </table>
+                      </div>
+                    );
+                  }
+                  return (
                     <ul key={i} className={block.ordered ? "article__steps" : "article__bullets"}>
                       {block.items.map((item) => (
                         <li key={item.lead ?? item.text}>
@@ -157,8 +183,8 @@ export default async function InsightPage({ params }: { params: Promise<Params> 
                         </li>
                       ))}
                     </ul>
-                  )
-                )}
+                  );
+                })}
               </section>
             ))}
           </div>
@@ -176,9 +202,16 @@ export default async function InsightPage({ params }: { params: Promise<Params> 
             </p>
             <h2>Sources</h2>
             <ul>
-              {insight.sources.map((source) => (
-                <li key={source}>{source}</li>
-              ))}
+              {insight.sources.map((source) =>
+                typeof source === "string" ? (
+                  <li key={source}>{source}</li>
+                ) : (
+                  <li key={source.url}>
+                    <a href={source.url} target="_blank" rel="noopener noreferrer">{source.label}</a>
+                    <small>Used for: {source.usedFor}</small>
+                  </li>
+                )
+              )}
             </ul>
           </aside>
         </article>
