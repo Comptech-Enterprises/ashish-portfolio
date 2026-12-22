@@ -2,7 +2,11 @@ import type { FaqItem } from "./content";
 
 export type InsightBlock =
   | { kind: "p"; text: string }
-  | { kind: "list"; ordered?: boolean; items: { lead?: string; text: string }[] };
+  | { kind: "list"; ordered?: boolean; items: { lead?: string; text: string }[] }
+  | { kind: "table"; headers: string[]; rows: string[][] };
+
+/** A plain-text source, or a linked one with a note on what it supports. */
+export type InsightSource = string | { label: string; url: string; usedFor: string };
 
 export type InsightSection = { heading: string; blocks: InsightBlock[] };
 
@@ -25,7 +29,7 @@ export type Insight = {
   imageAlt: string;
   sections: InsightSection[];
   faqs: FaqItem[];
-  sources: string[];
+  sources: InsightSource[];
   /** Slugs of related articles, in display order. */
   related: string[];
 };
@@ -56,6 +60,8 @@ const ol = (...items: [string, string][]): InsightBlock => ({
   ordered: true,
   items: items.map(([lead, text]) => ({ lead, text })),
 });
+
+const tbl = (headers: string[], ...rows: string[][]): InsightBlock => ({ kind: "table", headers, rows });
 
 /** Placeholder artwork lives in /public/images/insights. Replace a file or update `image` to swap it. */
 export const INSIGHTS: Insight[] = [
@@ -632,6 +638,384 @@ export const INSIGHTS: Insight[] = [
       "EGSH, Cost of buying property in Dubai (administrative fees)",
     ],
   },
+  {
+    slug: "off-plan-developer-check-dubai",
+    title: "Off-Plan Developer Check Dubai: Escrow and SPA Guide",
+    metaTitle: "Off-Plan Developer Check Dubai: Escrow and SPA Guide",
+    description:
+      "How to check an off-plan developer in Dubai: Oqood registration, escrow account, track record, SPA clauses, default rules and the red flags to walk away from.",
+    intro:
+      "To check an off-plan developer in Dubai, confirm four things before any money moves: the project is registered with the Dubai Land Department (DLD) on Oqood, buyer payments go into a project escrow account, the developer's earlier projects were delivered, and the sale and purchase agreement (SPA) covers the key terms. Most checks take place in the Dubai REST app or with the DLD.",
+    category: "Off-Plan",
+    datePublished: "2026-12-22",
+    dateModified: "2026-12-22",
+    image: "/images/insights/insight-off-plan-developer-check-dubai.jpg",
+    imageAlt: "Placeholder image: Dubai skyline at dusk with a gold contract and check mark, representing an off-plan developer check",
+    related: ["buying-property-in-dubai", "trust-in-dubai-real-estate", "dubai-golden-visa-through-property", "dubai-mortgage-non-residents"],
+    sections: [
+      {
+        heading: "Why does an off-plan developer need checking in Dubai?",
+        blocks: [
+          p("An off-plan buyer pays for a building that does not exist yet, usually in instalments over several years. That is the whole risk. The tower may be late, built differently from the brochure, or never finished, and the buyer holds a contract instead of a home. Dubai answers this with rules, not goodwill. Law No. 8 of 2007 requires a separate escrow account for each off-plan project, and the money buyers pay must go into it, according to Bayut. Cyril Jarnias's 25-point checklist adds that the Dubai REST app or the DLD website shows a project's developer, licence number, status, escrow account and completion percentage. Oqood is the DLD's online system where developers register off-plan sales. The rules protect buyers who check them and do very little for buyers who skip the check. Verify the developer first, before you choose the unit, the view or the payment plan."),
+        ],
+      },
+      {
+        heading: "How do you verify the project registration and escrow account?",
+        blocks: [
+          p("Four checks confirm that an off-plan project is registered and that buyer money has a protected home. Do them before the reservation fee leaves your account."),
+          ol(
+            ["Check the developer and the project.", "Look up the developer's name, licence number, project status and completion percentage in the Dubai REST app, according to Jarnias."],
+            ["Get the escrow account details.", "Ask for the escrow account number and the bank name, then verify the account in the app or through DLD services."],
+            ["Match the numbers.", "Compare the account number in your SPA, the Oqood registration and the DLD project sheet. Jarnias says they must match. Bayut's app route is Services, then Project Status (Mashrooi), then a project search."],
+            ["Pay only into that account.", "Bayut says to pay only into the escrow account the app shows."],
+          ),
+          p("If the account number on a payment request differs from the one in the app, stop and ask in writing before you pay."),
+        ],
+      },
+      {
+        heading: "What does the escrow law actually protect?",
+        blocks: [
+          p("The escrow law protects the money, not the schedule. Under Law No. 8 of 2007, the developer opens a separate escrow account for each off-plan project, so one project's money should not be mixed with another's, according to Bayut. The escrow agent holds back 5% until one year after the units are registered to buyers, citing Articles 9 and 14. Anyone who misuses project funds faces jail, a fine of at least AED 100,000, or both. If a project stalls or is cancelled, the escrow agent consults the DLD and then either completes the project or refunds buyers, under Article 15. Escrow does not make a project finish on time. A developer can be regulated, properly funded and still six months late. Ask which bank holds the escrow account and confirm it in the Dubai REST app. The track record matters next."),
+        ],
+      },
+      {
+        heading: "How do you check a developer's track record?",
+        blocks: [
+          p("A developer's past projects predict its next one better than its brochure does. Sotheby's says buyers should review the developer's track record, previous handovers, construction standards and reputation for after-sales service. Jarnias's checklist asks whether the developer met earlier completion deadlines, and whether it has a history of disputes or repeated litigation. It also tells buyers to confirm that the developer is licensed."),
+          ul(
+            "List the developer's handed-over projects, and compare each promised handover date with the real one.",
+            "Search for past disputes and repeated litigation involving the developer, as Jarnias advises.",
+            "Look at what the developer built before: construction standards and after-sales service, as Sotheby's suggests.",
+            "Check each current project's status and completion percentage in the Dubai REST app instead of relying on sales material.",
+            "Ask earlier buyers whether their title deeds arrived on time.",
+          ),
+          p("Repeated gaps between promised and actual dates are a pattern, not bad luck."),
+        ],
+      },
+      {
+        heading: "What should you check in the SPA before you sign?",
+        blocks: [
+          p("The sale and purchase agreement (SPA) is where promises become obligations. Sotheby's says to review the payment schedule, completion date, handover provisions, default clauses, area variation wording, service charge references and resale restrictions. Jarnias adds the penalties for developer delays and the cancellation terms. Compare each with the brochure and the reservation form, line by line. Ask who registers the sale on Oqood, and when, and ask for the Oqood reference itself, not just a receipt. Jarnias says a buyer gets a full refund of escrow payments if the developer cancels the project, and that ending the contract after a developer default is possible but can be lengthy, so look for those terms in your SPA. Keep every signed page. If the developer will not put a promise in the SPA, treat the promise as unmade. A lawyer licensed in the UAE should read the contract before you sign."),
+        ],
+      },
+      {
+        heading: "What happens if you miss a payment or the developer defaults?",
+        blocks: [
+          p("Missing a payment does not let a Dubai developer keep your money at once. The developer must first notify the DLD, which issues a formal notice giving the buyer 30 days to settle or reach an amicable resolution, according to Khaleej Times. After that, the outcome depends on construction progress. Above 80% complete, the developer can keep the contract and pursue the balance, request a public auction, or terminate and deduct no more than 40% of the unit's value. Between 60% and 80%, it can terminate and deduct up to 40%. Below 60% but started, the deduction is up to 25%. If work has not started, the developer can deduct up to 30% of the amounts paid and must return the rest within 60 days. Where money is returned in the first two cases, it comes back within one year of termination or 60 days of a resale, whichever is earlier. Read the SPA with a lawyer before you stop paying."),
+        ],
+      },
+      {
+        heading: "Which red flags should stop an off-plan purchase?",
+        blocks: [
+          p("Six signals should stop an off-plan purchase until someone checks them independently. One may be a mistake. Several together are an answer."),
+          ul(
+            "No Oqood reference, or a reference the DLD cannot confirm.",
+            "A request to pay a personal account or any account other than the project escrow account, which Jarnias calls a huge red flag.",
+            "An escrow account number that differs between the SPA, the Oqood registration and the Dubai REST app.",
+            "A developer that is not licensed, or a project with no RERA registration number, according to Jarnias.",
+            "A record of repeated delays or litigation, which Jarnias and Sotheby's tell buyers to check.",
+            "Pressure to pay a deposit before you have read the contract, or a deadline that expires within hours.",
+          ),
+          p("Two flags together mean pause. Ask a UAE-licensed lawyer to read the contract before the next payment, and keep every message, receipt and permit number as evidence. If a developer cannot give you a RERA registration number, walk away until it can."),
+        ],
+      },
+    ],
+    faqs: [
+      {
+        question: "How do I check if a Dubai developer is legitimate?",
+        answer: "Ask for the project's Oqood reference and escrow account details, then confirm the developer, licence and escrow account in the Dubai REST app or with the Dubai Land Department. Also review the developer's earlier projects for delays, disputes and litigation before you reserve.",
+      },
+      {
+        question: "Where should I pay for an off-plan property in Dubai?",
+        answer: "Pay only into the project's escrow account, never into the developer's own account or a personal account. Check the account number in the Dubai REST app and against your SPA before every transfer, and keep each receipt.",
+      },
+      {
+        question: "What is Oqood in Dubai?",
+        answer: "Oqood is the Dubai Land Department's online system where developers register off-plan sales. Ask for the project's Oqood reference and escrow account details before you pay, and check that the account number matches your SPA and the Dubai REST app.",
+      },
+      {
+        question: "Can a developer cancel my off-plan contract if I miss a payment?",
+        answer: "Not immediately. The developer must notify the DLD, and the buyer then gets 30 days to settle. After that the developer may terminate and deduct up to 25% or 40% of the unit's value, depending on how far construction has progressed.",
+      },
+    ],
+    sources: [
+      {
+        label: "Cyril Jarnias: Complete Checklist Before Buying in Dubai: The 25 Points You Absolutely Must Check (14 July 2026)",
+        url: "https://www.jarniascyril.com/international-real-estate/invest-in-dubai-real-estate/checklist-before-buying-in-dubai-25-points/",
+        usedFor: "Dubai REST app checks, escrow number match, licence, SPA terms, red flags",
+      },
+      {
+        label: "Bayut (MyBayut): Escrow Accounts in Dubai Explained",
+        url: "https://www.bayut.com/mybayut/escrow-accounts-dubai/",
+        usedFor: "Law No. 8 of 2007, 5% retention, penalties, Dubai REST app steps",
+      },
+      {
+        label: "Sotheby's International Realty Dubai: How to Buy Off-Plan Property in Dubai: Key Considerations for Buyers (22 May 2026)",
+        url: "https://sothebysrealty.ae/the-journal/how-to-buy-off-plan-property-in-dubai/",
+        usedFor: "Developer track record, SPA review items, project status check",
+      },
+      {
+        label: "Khaleej Times: Missed off-plan payments in Dubai? Here's what your developer can legally do (10 October 2026)",
+        url: "https://www.khaleejtimes.com/uae/legal/missed-off-plan-payments-dubai-developer-legally-do",
+        usedFor: "Default process, 30-day notice, deduction caps, refund timing",
+      },
+    ],
+  },
+  {
+    slug: "rent-or-buy-in-dubai",
+    title: "Rent or Buy in Dubai? Guide for New Residents",
+    metaTitle: "Rent or Buy in Dubai? Guide for New Residents",
+    description:
+      "Rent or buy in Dubai as a new resident? First-year rental costs, buying costs, a five-year cost example, tenant rules and a four-question test to decide.",
+    intro:
+      "Rent first if you are new to Dubai and unsure how long you will stay, and buy once your plans are settled and you can fund the costs. Renting needs about 20% to 30% of the annual rent upfront, according to JobX Dubai, while buying needs a deposit of 20% or more plus the 4% transfer fee and other charges. This guide compares the real first-year costs and the rules that protect tenants.",
+    category: "Rent vs Buy",
+    datePublished: "2026-12-22",
+    dateModified: "2026-12-22",
+    image: "/images/insights/insight-rent-or-buy-in-dubai.jpg",
+    imageAlt: "Placeholder image: Dubai skyline at dusk with a gold house and two opposite arrows, representing the choice between renting and buying",
+    related: ["buying-property-in-dubai", "dubai-mortgage-non-residents", "dubai-golden-visa-through-property", "best-areas-to-invest-in-dubai-2026"],
+    sections: [
+      {
+        heading: "Should you rent or buy when you first move to Dubai?",
+        blocks: [
+          p("Start with how sure you are about staying. Engel & Völkers says the answer depends on lifestyle, long-term plans, financial goals and the need for flexibility. Buying offers stability, ownership and possible capital growth, while renting keeps you free to move. A new job may not last, schools and commutes shape where you want to live, and a neighbourhood feels different in person than on a listing. For many new arrivals that argues for a rental year before any purchase. Buyers should weigh upfront costs, the mortgage and service fees. Renters should plan for the deposit and a year of rent paid in advance by cheque. UBS data reported by Khaleej Times shows Dubai is cheap to buy relative to its rents, which is a reason to run the numbers, not a reason to rush. Run them again after your first year, with your own deposit, your job security and a shortlist of areas."),
+        ],
+      },
+      {
+        heading: "What does renting in Dubai cost in the first year?",
+        blocks: [
+          p("The advertised rent is only part of the bill. New tenants usually need 20% to 30% of the annual rent available before they get the keys. The upfront items:"),
+          ul(
+            "Rent, paid by post-dated cheques. Two to four cheques is the most common arrangement, and monthly payments usually cost more over the year, according to JobX.",
+            "A security deposit of 5% of annual rent for unfurnished homes and 10% for furnished ones, which Property Finder calls market practice, not a legal cap.",
+            "An agency fee of about 5% of annual rent, with a minimum around AED 5,000, according to JobX.",
+            "Ejari tenancy registration, about AED 220 according to JobX. Property Finder calls it mandatory.",
+            "The 5% housing fee, billed monthly with your DEWA account.",
+            "A refundable DEWA deposit of around AED 2,000 for an apartment or AED 4,000 for a villa, according to JobX.",
+          ),
+          p("Ask the agent for an all-in figure in writing, and take a receipt for every payment."),
+        ],
+      },
+      {
+        heading: "What does buying cost up front and every year?",
+        blocks: [
+          p("Buying front-loads the cost. Engel & Völkers prices an example one-bedroom in Dubai Marina at AED 1,950,000, financed with a 20% deposit and an 80% mortgage. The buyer needs around AED 535,000 to AED 540,000 upfront once fees are added, then pays AED 8,940 a month over 25 years at an illustrative 4.8%, plus about AED 12,750 a year in service charges. The page does not show how it builds the upfront total. Its listed items add up to roughly AED 520,000 before the mortgage arrangement fee, which it puts at up to about 1% of the loan plus VAT (my arithmetic). The 4% DLD transfer fee alone is AED 78,000 in this example, and renting has no one-off charge of that size. Service charges vary by tower, so ask for the exact figure for the building before you reserve."),
+          tbl(
+            ["Item", "Amount", "What it is"],
+            ["Purchase price", "AED 1,950,000", "One-bedroom, Dubai Marina example"],
+            ["Deposit (20%)", "AED 390,000", "Paid from your own funds"],
+            ["DLD transfer fee (4%)", "AED 78,000", "Paid to the Dubai Land Department"],
+            ["Agent commission", "AED 40,950", "2% plus VAT"],
+            ["Trustee and mortgage registration", "about AED 8,100", "About AED 4,200 plus about AED 3,900, plus admin fees"],
+            ["Valuation and arrangement fee", "AED 2,500 to 3,500 plus up to 1% of the loan", "Valuation plus VAT; arrangement fee plus VAT"],
+            ["Monthly mortgage payment", "AED 8,940", "25 years at 4.8%, illustrative"],
+            ["Service charge", "AED 12,750 a year", "AED 15 per sq ft on 850 sq ft"],
+          ),
+        ],
+      },
+      {
+        heading: "How long until buying beats renting in Dubai?",
+        blocks: [
+          p("Take the Engel & Völkers example. Buying costs about AED 1.14 million in cash over five years and leaves about AED 572,600 of equity, so the net cost is roughly AED 567,400. Renting the comparable home costs about AED 504,750. On those figures buying is still about AED 62,650 behind after five years, with no change in the property's value and before selling costs. That is my arithmetic from the published numbers, not a forecast. UBS's Global Real Estate Bubble Index 2026 adds the wider picture, according to Khaleej Times (22 September 2026). A Dubai apartment would take about 16 years of rent to cover its price, the shortest among 23 cities, against 46 years in Zurich and 40 in Geneva. Real prices rose 0.4% in the year to the second quarter of 2026 while real rents fell 4%, and UBS still rates Dubai's bubble risk as elevated. Treat every break-even figure as an estimate."),
+        ],
+      },
+      {
+        heading: "What rules protect tenants in Dubai?",
+        blocks: [
+          p("Dubai's tenancy rules protect renters who use them. Ejari registration is mandatory for tenancy contracts, according to Property Finder. A landlord who wants a higher rent at renewal must give at least 90 days' written notice, and the increase must stay within the limits of the RERA Smart Rental Index, also according to Property Finder. JobX adds that the permitted rise depends on how far your current rent sits below the market average, from 0% up to a maximum of 20%. Check the index figure for your own unit before you agree to any number, and ask for the notice in writing. Keep the Ejari certificate and every cheque receipt. On handover day, photograph and video the apartment's condition and email the files to the agent, as JobX advises, so your deposit is protected if a dispute starts. JobX describes the deposit as refundable, less legitimate deductions."),
+        ],
+      },
+      {
+        heading: "How do you decide between renting and buying?",
+        blocks: [
+          p("Four questions settle most cases."),
+          ul(
+            "How long will you stay? If you are unsure, rent first. A year of renting costs little and keeps your options open. Engel & Völkers ties the decision to long-term plans and the need for flexibility.",
+            "Can you fund the deposit and the costs without draining your savings? The example above needed about AED 535,000 to AED 540,000 upfront on AED 1.95 million home.",
+            "Does residency matter? The Golden Visa guide explains how property can support a residence visa.",
+            "Is the job secure enough for a 25-year loan? A one-year lease is far easier to leave than a mortgage, and Engel & Völkers' equity figure ignores selling costs.",
+          ),
+          p("If most answers say buy, compare several areas first, as the areas guide shows, and ask a bank for your own borrowing limit. Non-residents face tighter limits, which the mortgage guide covers."),
+        ],
+      },
+    ],
+    faqs: [
+      {
+        question: "Is it better to rent or buy in Dubai as a new resident?",
+        answer: "Rent first if you are unsure how long you will stay. Engel & Völkers says the choice depends on lifestyle, plans, finances and flexibility, and in its five-year example buying still cost about AED 62,650 more than renting.",
+      },
+      {
+        question: "How much does it cost to rent an apartment in Dubai upfront?",
+        answer: "Plan on 20% to 30% of the annual rent. That covers a security deposit of 5% to 10%, an agency fee of about 5%, Ejari registration of about AED 220, the 5% housing fee and DEWA charges, according to JobX Dubai.",
+      },
+      {
+        question: "How much can a landlord raise rent in Dubai?",
+        answer: "Only within the RERA rental index limits, and only with at least 90 days' written notice before renewal. JobX says the permitted rise depends on how far your rent sits below the market average, up to a maximum of 20%.",
+      },
+      {
+        question: "How much money do you need to buy a home in Dubai?",
+        answer: "In one Engel & Völkers example, a AED 1.95 million apartment needed about AED 535,000 to AED 540,000 upfront: a 20% deposit plus the 4% DLD fee, agent commission and bank costs. Your own bank sets the exact figures.",
+      },
+    ],
+    sources: [
+      {
+        label: "Engel & Völkers Dubai: Buying vs Renting in Dubai: Which Is Better in 2026? (updated 7 September 2026)",
+        url: "https://www.engelvoelkers.com/ae/en/resources/buying-vs-renting",
+        usedFor: "Five-year buy and rent example, itemised costs, housing fee",
+      },
+      {
+        label: "JobX Dubai: Renting Your First Apartment in Dubai: Ejari, Cheques, and Hidden Costs (2026)",
+        url: "https://jobxdubai.com/knowledge-hub/housing/renting-first-apartment-dubai-guide",
+        usedFor: "Upfront rental costs, cheques, rent-increase cap, DEWA",
+      },
+      {
+        label: "Property Finder: Dubai Rent Payment Rules (2026)",
+        url: "https://www.propertyfinder.ae/blog/paying-rent-in-dubai/",
+        usedFor: "Deposit practice, Ejari, 90-day notice, Smart Rental Index",
+      },
+      {
+        label: "Khaleej Times: Dubai among world's most affordable cities to buy a home, says UBS (22 September 2026)",
+        url: "https://www.khaleejtimes.com/business/dubai-among-worlds-most-affordable-cities-to-buy-a-home-says-ubs",
+        usedFor: "UBS price-to-rent and bubble-risk figures",
+      },
+    ],
+  },
+  {
+    slug: "dubai-mortgage-non-residents",
+    title: "Dubai Mortgage for Non-Residents: 2026 Guide",
+    metaTitle: "Dubai Mortgage for Non-Residents: 2026 Guide",
+    description:
+      "Dubai mortgage for non-residents in 2026: loan-to-value limits, deposit, rates, fees, documents and the application steps, with a worked cost example.",
+    intro:
+      "Yes, non-residents can get a mortgage in Dubai, but the terms are tighter than for residents. Published limits sit at 50% of value for off-plan and 60% for ready investment property, and the maximum term is 25 years. Budget for a deposit of 40% or more, the 4% Dubai Land Department fee and bank costs. Each bank sets its own rules, so compare several.",
+    category: "Mortgage",
+    datePublished: "2026-12-22",
+    dateModified: "2026-12-22",
+    image: "/images/insights/insight-dubai-mortgage-non-residents.jpg",
+    imageAlt: "Placeholder image: Dubai skyline at dusk with a gold bank building, representing a mortgage for non-residents",
+    related: ["buying-property-in-dubai", "off-plan-developer-check-dubai", "dubai-property-tax-for-foreign-investors", "rent-or-buy-in-dubai"],
+    sections: [
+      {
+        heading: "Can non-residents get a mortgage in Dubai?",
+        blocks: [
+          p("Yes. Property Finder says a non-resident mortgage lets foreign investors buy in Dubai without UAE residency, with lower loan-to-value ratios, slightly higher interest rates and more detailed approval. Engel & Völkers adds that the maximum term, 25 years, is often the same as for residents, while the down payment is higher. Each lender then sets its own appetite, and Enness Global says each bank sets its own limit for non-residents. A refusal from one bank says little about the next, because nationality, income and property type all feed into the decision. The practical difference from a resident loan is size: a bigger deposit, a higher rate and more paperwork. Ask two or three lenders, or a broker, for written terms on the exact property you are considering. Compare the offers on the same price, term and fee basis so the numbers line up."),
+        ],
+      },
+      {
+        heading: "How much can a non-resident borrow in Dubai?",
+        blocks: [
+          p("Loan-to-value (LTV) limits are the first number to check. Westgate reports a maximum of 60% on ready property and 50% on off-plan for non-residents, calls the off-plan figure strict and gives 25 years as the maximum term. Engel & Völkers says most banks ask for a down payment of 35% to 40%, with loan-to-value typically 60% to 65%. Property Finder is more granular: 50% to 65% for a first property up to AED 5 million, 55% to 60% above AED 5 million, and up to 50% for off-plan. Enness Global typically sees 60% to 70% and says each bank sets its own limit. The published figures differ, so ask each bank for its limit in writing. A worked example: on a AED 1.5 million ready apartment at 60% LTV, the loan is AED 900,000 and the buyer funds AED 600,000 plus fees. At 50% LTV off-plan, the buyer funds AED 750,000."),
+        ],
+      },
+      {
+        heading: "What does a non-resident mortgage cost in 2026?",
+        blocks: [
+          p("Fixed rates for non-residents run from about 4.5% to 6% a year, according to Property Finder, while Westgate quotes 4.85% to 5.50% on three- to five-year fixes. Variable rates are EIBOR plus a bank margin, which Westgate puts at 1.75% to 3.25% over three-month EIBOR. Three-month EIBOR was 4.19% on 12 October 2026, according to Enness Global, citing Dubai Islamic Bank. Fees add up. On a AED 1.5 million ready apartment with a AED 900,000 loan, the 4% DLD fee is AED 60,000, mortgage registration at 0.25% is AED 2,250 plus an admin fee, and a processing fee of up to 1.05% is up to AED 9,450. Property Finder puts total transaction costs at roughly 5% to 10% of the property value. Ask each bank for a written breakdown of every charge before you compare offers."),
+          tbl(
+            ["Cost", "Amount", "Source and notes"],
+            ["Fixed interest rate", "about 4.5% to 6% a year", "Property Finder; Westgate quotes 4.85% to 5.50% on 3 to 5 year fixes"],
+            ["Variable rate", "EIBOR plus bank margin", "3-month EIBOR 4.19% on 12 October 2026 (Enness Global); margin 1.75% to 3.25% (Westgate)"],
+            ["DLD transfer fee", "4% of the price", "Property Finder and Enness Global"],
+            ["Mortgage registration", "0.25% of the loan plus admin fee", "Paid to the DLD"],
+            ["Valuation", "AED 2,500 to AED 5,000", "Property Finder"],
+            ["Bank processing fee", "0.25% to 1.05% of the loan", "Property Finder"],
+            ["Property insurance", "Mandatory", "Property Finder; premium varies"],
+          ),
+        ],
+      },
+      {
+        heading: "Which documents do non-resident applicants need?",
+        blocks: [
+          p("Non-resident applications need more paperwork than resident ones, and the exact list changes by bank. Typical items:"),
+          ul(
+            "A passport valid for at least six months, plus proof of your home-country address dated within three months, according to Property Finder.",
+            "Proof of income: a salary certificate, or two years of audited accounts if you are self-employed, with six months of original bank statements, according to Westgate. Property Finder asks for three to twelve months of statements.",
+            "For business owners and the self-employed, trade licence and company ownership documents, according to Engel & Völkers.",
+            "Tax returns and a home-country credit report, according to Property Finder.",
+            "The signed SPA or a memorandum of understanding for a bank-approved project, once you have chosen a unit, plus proof of where the deposit came from.",
+            "A power of attorney if someone applies for you remotely.",
+          ),
+          p("Ask each bank for its checklist before you collect papers. Everything in these lists is indicative and may change."),
+        ],
+      },
+      {
+        heading: "How do you apply for a Dubai mortgage from abroad?",
+        blocks: [
+          p("Six steps take a non-resident from pre-approval to title deed, and Property Finder puts the whole process at about four to six weeks."),
+          ol(
+            ["Get pre-approval.", "Expect seven to fourteen working days, according to Property Finder. It shows what a bank is willing to lend before you commit to a unit."],
+            ["Choose the property.", "Sign the SPA or a memorandum of understanding in a development the bank has approved."],
+            ["Submit the full application.", "Underwriting takes two to three weeks. Send the documents listed above."],
+            ["Pass the valuation.", "The bank values the property. Ask what happens to the loan if the valuation comes in below the agreed price."],
+            ["Receive final approval and disbursement.", "Check the rate type, term, fees and early settlement charges before you sign."],
+            ["Register with the DLD.", "The mortgage is registered with the DLD for 0.25% of the loan plus admin fees, and the title deed is issued."],
+          ),
+        ],
+      },
+      {
+        heading: "Should you choose a fixed or variable rate?",
+        blocks: [
+          p("Most Dubai mortgages mix both. A fixed rate holds for one to five years, then moves to a margin over EIBOR, according to Enness Global. Westgate says most non-residents choose a three-year fixed product to hedge against shifts. Check the rate after the fixed period, because that is where the cost changes. A rough guide: on a AED 900,000 loan, each extra percentage point adds about AED 9,000 a year in interest at the start. Westgate suggests testing your budget at a rate of at least 7%. Variable rates can save money when EIBOR falls and cost more when it rises. Ask each bank for the reversion rate in writing. Check exit costs too. Enness Global says the Central Bank caps early repayment at 1% of the outstanding balance or AED 10,000, whichever is lower."),
+        ],
+      },
+      {
+        heading: "What mistakes do non-resident buyers make with Dubai mortgages?",
+        blocks: [
+          p("Six mistakes cost non-resident buyers time or money."),
+          ul(
+            "Assuming resident loan-to-value limits apply. Non-residents face lower caps, and off-plan sits at about 50%. Property Finder lists 50% to 65% for a first property up to AED 5 million.",
+            "Budgeting the deposit only, and forgetting the 4% DLD fee, valuation, processing fee and insurance. Property Finder puts total transaction costs at roughly 5% to 10% of the property value.",
+            "Ignoring the rate reset after the fixed period, when the cost moves to EIBOR plus a margin.",
+            "Forgetting the age limit. Westgate says the loan must be repaid by 65 for salaried borrowers and by 70 for the self-employed.",
+            "Not asking what happens if the bank's valuation is below the price.",
+            "Applying to one bank. Each sets its own limit, as Enness Global notes.",
+          ),
+          p("Rates, limits and fees change often. Confirm current figures with the bank before you commit."),
+        ],
+      },
+    ],
+    faqs: [
+      {
+        question: "Can a non-resident get a mortgage in Dubai?",
+        answer: "Yes. Several UAE banks lend to foreign buyers who live abroad, within Central Bank guidelines, according to Property Finder and Engel & Völkers. Expect a larger deposit, a higher rate and more documents than a resident would face, and compare more than one bank.",
+      },
+      {
+        question: "How much deposit does a non-resident need in Dubai?",
+        answer: "Published limits suggest at least 40% for ready investment property, which is a 60% loan-to-value, and about 50% for off-plan. Property Finder lists 35% to 50% down for a first property up to AED 5 million, so confirm your bank's figure in writing.",
+      },
+      {
+        question: "What is the maximum mortgage term for non-residents in Dubai?",
+        answer: "Westgate and Engel & Völkers both give 25 years as the maximum term. Banks also set an age limit at the end of the loan. Westgate says repayment must finish by 65 for salaried borrowers and by 70 for the self-employed.",
+      },
+      {
+        question: "What fees does a Dubai mortgage add?",
+        answer: "Expect the 4% DLD transfer fee on the purchase, a 0.25% mortgage registration fee plus admin charges, a bank processing fee of up to about 1%, a valuation fee of AED 2,500 to AED 5,000 and mandatory insurance, according to Property Finder.",
+      },
+    ],
+    sources: [
+      {
+        label: "Engel & Völkers Dubai: Dubai Mortgage for Non-Residents 2026: Eligibility, Documents & Banks (updated 21 September 2025)",
+        url: "https://www.engelvoelkers.com/ae/en/resources/dubai-mortgage-for-non-residents",
+        usedFor: "Down payment and LTV, 25-year term, documents",
+      },
+      {
+        label: "Westgate Dubai: Non-Resident Mortgages Dubai 2026: LTV Ratios & Rates (5 April 2026)",
+        url: "https://westgatedubai.com/mortgage-for-non-residents-ltv-ratios-rates-2026/",
+        usedFor: "LTV split, fixed rates, EIBOR margin, age limits, stress-test rate",
+      },
+      {
+        label: "Enness Global: Are Dubai Mortgages Interest-Free? UAE Mortgage Guide 2026 (updated 14 October 2026)",
+        url: "https://www.ennessglobal.com/insights/blog/navigating-uae-mortgage-market-guide-residents-non-residents",
+        usedFor: "EIBOR on 12 October 2026, fixed-to-variable structure, fees, early repayment cap",
+      },
+      {
+        label: "Property Finder: Dubai Mortgage for Non-Residents (2026 Guide): Eligibility, Rates, Process & Requirements",
+        url: "https://www.propertyfinder.ae/blog/getting-a-mortgage-in-dubai/",
+        usedFor: "LTV by property type, rates, documents, fees, application steps",
+      },
+    ],
+  },
 ];
 
 export const getInsight = (slug: string) => INSIGHTS.find((i) => i.slug === slug);
@@ -640,10 +1024,21 @@ export const insightUrl = (slug: string) => `${SITE_URL}/insights/${slug}`;
 
 export const insightImageUrl = (insight: Insight) => `${SITE_URL}${insight.image}`;
 
+function blockText(block: InsightBlock): string[] {
+  switch (block.kind) {
+    case "p":
+      return [block.text];
+    case "list":
+      return block.items.map((i) => `${i.lead ?? ""} ${i.text}`);
+    case "table":
+      return [...block.headers, ...block.rows.flat()];
+  }
+}
+
 /** Estimated from the article body at 200 words per minute. */
 export function readingMinutes(insight: Insight): number {
   const words = insight.sections
-    .flatMap((s) => [s.heading, ...s.blocks.flatMap((b) => (b.kind === "p" ? [b.text] : b.items.map((i) => `${i.lead ?? ""} ${i.text}`)))])
+    .flatMap((s) => [s.heading, ...s.blocks.flatMap(blockText)])
     .join(" ")
     .split(/\s+/).length;
   return Math.max(1, Math.ceil(words / 200));
