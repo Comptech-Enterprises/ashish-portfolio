@@ -800,7 +800,7 @@ export const INSIGHTS: Insight[] = [
       {
         heading: "What does buying cost up front and every year?",
         blocks: [
-          p("Buying front-loads the cost. Engel & Völkers prices an example one-bedroom in Dubai Marina at AED 1,950,000, financed with a 20% deposit and an 80% mortgage. The buyer needs around AED 535,000 to AED 540,000 upfront once fees are added, then pays AED 8,940 a month over 25 years at an illustrative 4.8%, plus about AED 12,750 a year in service charges. The page does not show how it builds the upfront total. Its listed items add up to roughly AED 520,000 before the mortgage arrangement fee, which it puts at up to about 1% of the loan plus VAT (my arithmetic). The 4% DLD transfer fee alone is AED 78,000 in this example, and renting has no one-off charge of that size. Service charges vary by tower, so ask for the exact figure for the building before you reserve."),
+          p("Buying front-loads the cost. Engel & Völkers prices an example one-bedroom in Dubai Marina at AED 1,950,000, financed with a 20% deposit and an 80% mortgage. The buyer needs around AED 535,000 to AED 540,000 upfront once fees are added, then pays AED 8,940 a month over 25 years at an illustrative 4.8%, plus about AED 12,750 a year in service charges. Its listed items add up to roughly AED 520,000 before the mortgage arrangement fee, which it puts at up to about 1% of the loan plus VAT. Adding that fee gives the headline figure (calculated from the published numbers). The 4% DLD transfer fee alone is AED 78,000 in this example, and renting has no one-off charge of that size. Service charges vary by tower, so ask for the exact figure for the building before you reserve."),
           tbl(
             ["Item", "Amount", "What it is"],
             ["Purchase price", "AED 1,950,000", "One-bedroom, Dubai Marina example"],
@@ -817,7 +817,7 @@ export const INSIGHTS: Insight[] = [
       {
         heading: "How long until buying beats renting in Dubai?",
         blocks: [
-          p("Take the Engel & Völkers example. Buying costs about AED 1.14 million in cash over five years and leaves about AED 572,600 of equity, so the net cost is roughly AED 567,400. Renting the comparable home costs about AED 504,750. On those figures buying is still about AED 62,650 behind after five years, with no change in the property's value and before selling costs. That is my arithmetic from the published numbers, not a forecast. UBS's Global Real Estate Bubble Index 2026 adds the wider picture, according to Khaleej Times (22 September 2026). A Dubai apartment would take about 16 years of rent to cover its price, the shortest among 23 cities, against 46 years in Zurich and 40 in Geneva. Real prices rose 0.4% in the year to the second quarter of 2026 while real rents fell 4%, and UBS still rates Dubai's bubble risk as elevated. Treat every break-even figure as an estimate."),
+          p("Take the Engel & Völkers example. Buying costs about AED 1.14 million in cash over five years and leaves about AED 572,600 of equity, so the net cost is roughly AED 567,400. Renting the comparable home costs about AED 504,750. On those figures buying is still about AED 62,650 behind after five years, with no change in the property's value and before selling costs. That is calculated from the published numbers, not a forecast. UBS's Global Real Estate Bubble Index 2026 adds the wider picture, according to Khaleej Times (22 September 2026). A Dubai apartment would take about 16 years of rent to cover its price, the shortest among 23 cities, against 46 years in Zurich and 40 in Geneva. Real prices rose 0.4% in the year to the second quarter of 2026 while real rents fell 4%, and UBS still rates Dubai's bubble risk as elevated. Treat every break-even figure as an estimate."),
         ],
       },
       {
@@ -832,7 +832,7 @@ export const INSIGHTS: Insight[] = [
           p("Four questions settle most cases."),
           ul(
             "How long will you stay? If you are unsure, rent first. A year of renting costs little and keeps your options open. Engel & Völkers ties the decision to long-term plans and the need for flexibility.",
-            "Can you fund the deposit and the costs without draining your savings? The example above needed about AED 535,000 to AED 540,000 upfront on AED 1.95 million home.",
+            "Can you fund the deposit and the costs without draining your savings? The example above needed about AED 535,000 to AED 540,000 upfront on a AED 1.95 million home.",
             "Does residency matter? The Golden Visa guide explains how property can support a residence visa.",
             "Is the job secure enough for a 25-year loan? A one-year lease is far easier to leave than a mortgage, and Engel & Völkers' equity figure ignores selling costs.",
           ),
