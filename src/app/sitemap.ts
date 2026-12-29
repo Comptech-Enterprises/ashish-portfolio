@@ -1,5 +1,5 @@
 import type { MetadataRoute } from "next";
-import { INSIGHTS, insightUrl } from "@/lib/insights";
+import { INSIGHTS, SITE_URL, insightUrl } from "@/lib/insights";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   return [
@@ -8,6 +8,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
       lastModified: new Date(),
       changeFrequency: "weekly",
       priority: 1.0,
+    },
+    {
+      url: `${SITE_URL}/insights`,
+      lastModified: new Date(Math.max(...INSIGHTS.map(({ dateModified }) => Date.parse(dateModified)))),
+      changeFrequency: "weekly",
+      priority: 0.8,
     },
     ...INSIGHTS.map(({ slug, dateModified }) => ({
       url: insightUrl(slug),
