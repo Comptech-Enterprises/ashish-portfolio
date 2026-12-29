@@ -13,7 +13,7 @@ export const NAV = [
   { href: "#areas", label: "Areas" },
   { href: "#dubai-it", label: "Dubai IT" },
   { href: "#community", label: "Community" },
-  { href: "#insights", label: "Blog" },
+  { href: "/insights", label: "Blog" },
 ];
 
 export const COMMUNITIES = [

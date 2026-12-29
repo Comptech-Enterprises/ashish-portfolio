@@ -27,6 +27,8 @@ export type Insight = {
   dateModified: string;
   image: string;
   imageAlt: string;
+  /** Alt text for the two photos inside the article, in order. */
+  figureAlts: [string, string];
   sections: InsightSection[];
   faqs: FaqItem[];
   sources: InsightSource[];
@@ -50,6 +52,10 @@ export const INSIGHT_AUTHOR = {
   organization: "VIBGYOR Real Estate",
 };
 
+/** Covers are 1200x630 (1.91:1, the standard link-preview ratio); inline figures are 1600x1000. */
+export const INSIGHT_COVER_SIZE = { width: 1200, height: 630 } as const;
+export const INSIGHT_FIGURE_SIZE = { width: 1600, height: 1000 } as const;
+
 export const INSIGHT_DISCLAIMER =
   "This article is general information, not financial, legal or tax advice. Verify figures and rules with the Dubai Land Department before you decide.";
 
@@ -63,7 +69,7 @@ const ol = (...items: [string, string][]): InsightBlock => ({
 
 const tbl = (headers: string[], ...rows: string[][]): InsightBlock => ({ kind: "table", headers, rows });
 
-/** Placeholder artwork lives in /public/images/insights. Replace a file or update `image` to swap it. */
+/** Artwork lives in /public/images/insights: one banner and two inside photos per article. */
 export const INSIGHTS: Insight[] = [
   {
     slug: "buying-property-in-dubai",
@@ -76,8 +82,12 @@ export const INSIGHTS: Insight[] = [
     category: "Buyer Guide",
     datePublished: "2026-12-08",
     dateModified: "2026-12-08",
-    image: "/images/insights/insight-buying-property-in-dubai.jpg",
-    imageAlt: "Placeholder image: Dubai skyline at dusk with a gold key, representing buying property in Dubai",
+    image: "/images/insights/insight-buying-property-in-dubai-banner.jpg",
+    imageAlt: "Laptop showing Downtown Dubai and the Burj Khalifa beside the title How to Buy Property in Dubai",
+    figureAlts: [
+      "House keys beside a model house, with the note: 7 steps from setting a budget to collecting the title deed",
+      "Construction site labelled off-plan next to a finished villa labelled ready, comparing when buyers can inspect and receive the title deed",
+    ],
     related: ["dubai-golden-visa-through-property", "dubai-real-estate-market-2026", "trust-in-dubai-real-estate"],
     sections: [
       {
@@ -181,8 +191,12 @@ export const INSIGHTS: Insight[] = [
     category: "Market Outlook",
     datePublished: "2026-12-08",
     dateModified: "2026-12-08",
-    image: "/images/insights/insight-dubai-real-estate-market-2026.jpg",
-    imageAlt: "Placeholder image: Dubai skyline at dusk with a rising bar chart, representing the 2026 property market",
+    image: "/images/insights/insight-dubai-real-estate-market-2026-banner.jpg",
+    imageAlt: "Laptop showing the Dubai skyline at night with a rising line, beside the title Dubai Real Estate Market 2026",
+    figureAlts: [
+      "Dubai skyline at night with the figure: rental activity up 16% quarter on quarter in Q3 2026, according to Savills",
+      "Dubai skyline at sunset with a bar chart of homes delivered: about 46,700 in 2025, 55,000 forecast for 2026 and 75,000 forecast for 2027",
+    ],
     related: ["buying-property-in-dubai", "best-areas-to-invest-in-dubai-2026", "trust-in-dubai-real-estate"],
     sections: [
       {
@@ -271,8 +285,12 @@ export const INSIGHTS: Insight[] = [
     category: "Trust & Verification",
     datePublished: "2026-12-08",
     dateModified: "2026-12-08",
-    image: "/images/insights/insight-trust-in-dubai-real-estate.jpg",
-    imageAlt: "Placeholder image: Dubai skyline at dusk with a gold shield and check mark, representing verified, trusted advice",
+    image: "/images/insights/insight-trust-in-dubai-real-estate-banner.jpg",
+    imageAlt: "Phone showing a security shield beside the title Why Trust Is the Only Currency in Dubai Real Estate",
+    figureAlts: [
+      "Handshake with a checklist: RERA ID card and BRN, brokerage ORN, Trakheesi permit and written agreement",
+      "Magnifying glass and model house on floor plans with a checklist: title deed, property status and SPA details",
+    ],
     related: ["buying-property-in-dubai", "dubai-property-tax-for-foreign-investors", "dubai-golden-visa-through-property"],
     sections: [
       {
@@ -383,8 +401,12 @@ export const INSIGHTS: Insight[] = [
     category: "Visa & Residency",
     datePublished: "2026-12-08",
     dateModified: "2026-12-08",
-    image: "/images/insights/insight-dubai-golden-visa-through-property.jpg",
-    imageAlt: "Placeholder image: Dubai skyline at dusk with a gold residency card, representing the Golden Visa through property",
+    image: "/images/insights/insight-dubai-golden-visa-through-property-banner.jpg",
+    imageAlt: "Passport and a photo of the Burj Khalifa beside the title Dubai Golden Visa Through Property",
+    figureAlts: [
+      "Burj Khalifa with the note: AED 2 million or more on the DLD valuation is what counts",
+      "View over a plane wing with a document list: title deed, DLD valuation, passport-size photo and UAE health insurance",
+    ],
     related: ["buying-property-in-dubai", "dubai-property-tax-for-foreign-investors"],
     sections: [
       {
@@ -482,8 +504,12 @@ export const INSIGHTS: Insight[] = [
     category: "Investment Areas",
     datePublished: "2026-12-08",
     dateModified: "2026-12-08",
-    image: "/images/insights/insight-best-areas-to-invest-in-dubai-2026.jpg",
-    imageAlt: "Placeholder image: Dubai skyline at dusk with a gold map pin, representing the best areas to invest in Dubai",
+    image: "/images/insights/insight-best-areas-to-invest-in-dubai-2026-banner.jpg",
+    imageAlt: "Map pin over a photo of Dubai Marina beside the title Best Areas to Invest in Dubai in 2026",
+    figureAlts: [
+      "Dubai Marina towers with the note: rough returns of 5.5% to 7% in central districts such as Business Bay and Dubai Marina",
+      "Furnished living room with a list of costs that headline yields hide: service charges, vacancy periods and management fees",
+    ],
     related: ["dubai-real-estate-market-2026", "buying-property-in-dubai", "trust-in-dubai-real-estate"],
     sections: [
       {
@@ -564,8 +590,12 @@ export const INSIGHTS: Insight[] = [
     category: "Tax Guide",
     datePublished: "2026-12-08",
     dateModified: "2026-12-08",
-    image: "/images/insights/insight-dubai-property-tax-for-foreign-investors.jpg",
-    imageAlt: "Placeholder image: Dubai skyline at dusk with a gold tax receipt, representing property tax for foreign investors",
+    image: "/images/insights/insight-dubai-property-tax-for-foreign-investors-banner.jpg",
+    imageAlt: "Calculator showing a 4% DLD transfer fee and a photo of a villa beside the title Dubai Property Tax for Investors",
+    figureAlts: [
+      "Modern villa with a pool and the note: 4% Dubai Land Department transfer fee on the purchase price",
+      "Glass office buildings with the note: 9% UAE corporate tax on taxable profits above AED 375,000",
+    ],
     related: ["buying-property-in-dubai", "best-areas-to-invest-in-dubai-2026", "trust-in-dubai-real-estate"],
     sections: [
       {
@@ -649,8 +679,12 @@ export const INSIGHTS: Insight[] = [
     category: "Off-Plan",
     datePublished: "2026-12-22",
     dateModified: "2026-12-22",
-    image: "/images/insights/insight-off-plan-developer-check-dubai.jpg",
-    imageAlt: "Placeholder image: Dubai skyline at dusk with a gold contract and check mark, representing an off-plan developer check",
+    image: "/images/insights/insight-off-plan-developer-check-dubai-banner.jpg",
+    imageAlt: "Sale and purchase agreement and a construction photo beside the title Off-Plan Developer Check Dubai",
+    figureAlts: [
+      "Construction workers on site with the note: the account number must match in the SPA, the Oqood registration and the DLD project sheet",
+      "Hands drawing a building plan with the note: 5% is held back by the escrow agent until one year after units are registered",
+    ],
     related: ["buying-property-in-dubai", "trust-in-dubai-real-estate", "dubai-golden-visa-through-property", "dubai-mortgage-non-residents"],
     sections: [
       {
@@ -772,8 +806,12 @@ export const INSIGHTS: Insight[] = [
     category: "Rent vs Buy",
     datePublished: "2026-12-22",
     dateModified: "2026-12-22",
-    image: "/images/insights/insight-rent-or-buy-in-dubai.jpg",
-    imageAlt: "Placeholder image: Dubai skyline at dusk with a gold house and two opposite arrows, representing the choice between renting and buying",
+    image: "/images/insights/insight-rent-or-buy-in-dubai-banner.jpg",
+    imageAlt: "Photos of a living room labelled rent and a villa labelled buy, beside the title Rent or Buy in Dubai",
+    figureAlts: [
+      "Modern living room with first-year costs on top of the rent: 5% deposit, about 5% agency fee, about AED 220 for Ejari and a 5% housing fee",
+      "Apartment living room with a one-bedroom Dubai Marina example: price AED 1,950,000, deposit AED 390,000 and DLD fee AED 78,000",
+    ],
     related: ["buying-property-in-dubai", "dubai-mortgage-non-residents", "dubai-golden-visa-through-property", "best-areas-to-invest-in-dubai-2026"],
     sections: [
       {
@@ -892,8 +930,12 @@ export const INSIGHTS: Insight[] = [
     category: "Mortgage",
     datePublished: "2026-12-22",
     dateModified: "2026-12-22",
-    image: "/images/insights/insight-dubai-mortgage-non-residents.jpg",
-    imageAlt: "Placeholder image: Dubai skyline at dusk with a gold bank building, representing a mortgage for non-residents",
+    image: "/images/insights/insight-dubai-mortgage-non-residents-banner.jpg",
+    imageAlt: "Phone showing the Dubai skyline and a 60% maximum loan-to-value, beside the title Dubai Mortgage for Non-Residents",
+    figureAlts: [
+      "Person signing documents with the maximum loan-to-value for non-residents: 60% on ready property and 50% on off-plan, per Westgate",
+      "Downtown Dubai with the note: fixed mortgage rates for non-residents of 4.5% to 6% a year, according to Property Finder",
+    ],
     related: ["buying-property-in-dubai", "off-plan-developer-check-dubai", "dubai-property-tax-for-foreign-investors", "rent-or-buy-in-dubai"],
     sections: [
       {
@@ -1017,6 +1059,10 @@ export const INSIGHTS: Insight[] = [
     ],
   },
 ];
+
+/** The two photos shown inside an article, under its second and third sections. */
+export const insightFigures = ({ slug, figureAlts }: Insight) =>
+  figureAlts.map((alt, i) => ({ src: `/images/insights/insight-${slug}-photo-${i + 1}.jpg`, alt }));
 
 export const getInsight = (slug: string) => INSIGHTS.find((i) => i.slug === slug);
 
