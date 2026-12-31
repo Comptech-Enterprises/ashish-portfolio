@@ -22,6 +22,8 @@ export type Insight = {
   intro: string;
   /** Optional caveat shown beneath the opening summary. */
   note?: string;
+  /** Short summary points shown above the first section. */
+  takeaways: string[];
   category: string;
   datePublished: string;
   dateModified: string;
@@ -37,13 +39,6 @@ export type Insight = {
 };
 
 export const SITE_URL = "https://ashishlalwani.com";
-
-/**
- * Homepage section link used on article pages. Rendered as a plain anchor (full page load) on purpose:
- * a client-side <Link> to "/#insights" appends the hash twice ("#insights#insights") in Next 16.2 when the
- * homepage was first opened with a hash, which breaks copied/refreshed URLs.
- */
-export const INSIGHTS_SECTION_HREF = "/#insights";
 
 export const INSIGHT_AUTHOR = {
   name: "Ashish Lalwani",
@@ -89,6 +84,12 @@ export const INSIGHTS: Insight[] = [
       "Construction site labelled off-plan next to a finished villa labelled ready, comparing when buyers can inspect and receive the title deed",
     ],
     related: ["dubai-golden-visa-through-property", "dubai-real-estate-market-2026", "trust-in-dubai-real-estate"],
+    takeaways: [
+      "Foreigners can buy property in Dubai, but only in freehold areas. Check the exact unit with the Dubai Land Department (DLD), not just the neighbourhood.",
+      "The DLD transfer fee is 4% of the purchase price. Agent commission and yearly service charges come on top.",
+      "Buying off-plan in Dubai? Pay into the project's escrow account, never to the agent or developer directly.",
+      "Property worth AED 2 million or more can qualify you for the UAE Golden Visa.",
+    ],
     sections: [
       {
         heading: "Can foreigners buy property in Dubai?",
@@ -198,6 +199,12 @@ export const INSIGHTS: Insight[] = [
       "Dubai skyline at sunset with a bar chart of homes delivered: about 46,700 in 2025, 55,000 forecast for 2026 and 75,000 forecast for 2027",
     ],
     related: ["buying-property-in-dubai", "best-areas-to-invest-in-dubai-2026", "trust-in-dubai-real-estate"],
+    takeaways: [
+      "The Dubai property market is steadying, not collapsing. Buyers have become pickier.",
+      "Off-plan made up 70.7% of Dubai home sales in Q3 2026, according to Consultancy-ME, but ready homes are winning back share.",
+      "New supply is the big question for Dubai property in 2027. Forecasts differ widely, so treat any single figure with care.",
+      "Dubai rents could soften where many new homes arrive together. Choose the project as carefully as the area.",
+    ],
     sections: [
       {
         heading: "How active is the Dubai property market in 2026?",
@@ -292,6 +299,12 @@ export const INSIGHTS: Insight[] = [
       "Magnifying glass and model house on floor plans with a checklist: title deed, property status and SPA details",
     ],
     related: ["buying-property-in-dubai", "dubai-property-tax-for-foreign-investors", "dubai-golden-visa-through-property"],
+    takeaways: [
+      "To verify a Dubai real estate agent, check their RERA broker number (BRN) in the Dubai REST app before you send documents or money.",
+      "Every property advert in Dubai needs a valid Trakheesi permit. No permit? Don't rely on the listing.",
+      "Get the agent's commission in writing, inside a signed brokerage agreement.",
+      "Asked to pay into a personal account? Stop there.",
+    ],
     sections: [
       {
         heading: "Why does trust matter so much in Dubai real estate?",
@@ -408,6 +421,12 @@ export const INSIGHTS: Insight[] = [
       "View over a plane wing with a document list: title deed, DLD valuation, passport-size photo and UAE health insurance",
     ],
     related: ["buying-property-in-dubai", "dubai-property-tax-for-foreign-investors"],
+    takeaways: [
+      "The Dubai Golden Visa through property needs at least AED 2 million in real estate, in one home or several combined.",
+      "Off-plan and mortgaged homes can qualify too. The DLD valuation counts, not the listing price.",
+      "The old minimum upfront payment rule ended in February 2026, which helps buyers using a mortgage.",
+      "Property worth less than that? Dubai's shorter investor visa may still be open to you.",
+    ],
     sections: [
       {
         heading: "Who qualifies for the Golden Visa through property?",
@@ -499,7 +518,7 @@ export const INSIGHTS: Insight[] = [
     description:
       "Compare Dubai rental yields by area in 2026: JVC, Arjan, Dubai South, Business Bay, Marina and Downtown, plus gross vs net yield and supply risks.",
     intro:
-      "Affordable, well-connected communities such as Jumeirah Village Circle (JVC), Arjan, Dubai South and Dubai Sports City tend to post the highest gross yields, roughly 7% to 9%, while prime areas such as Downtown Dubai and Palm Jumeirah sit closer to 5%. Gross yield is only the headline. Before you pick an area, compare net yield and look at service charges, vacancy and new supply.",
+      "Affordable, well-connected communities such as Jumeirah Village Circle (JVC), Arjan, Dubai South and Dubai Sports City tend to post some of the highest gross yields, roughly 7% to 9%, while prime areas such as Downtown Dubai and Palm Jumeirah sit closer to 5%. Gross yield is only the headline. Before you pick an area, compare net yield and look at service charges, vacancy and new supply.",
     note: "Yield figures come from published reports and vary by source, date and unit type. Verify current numbers before you invest.",
     category: "Investment Areas",
     datePublished: "2026-12-08",
@@ -511,6 +530,12 @@ export const INSIGHTS: Insight[] = [
       "Furnished living room with a list of costs that headline yields hide: service charges, vacancy periods and management fees",
     ],
     related: ["dubai-real-estate-market-2026", "buying-property-in-dubai", "trust-in-dubai-real-estate"],
+    takeaways: [
+      "Apartments in JVC, Arjan, Dubai South and Dubai Sports City earn gross rental yields of roughly 7% to 8%, according to Engel & Völkers.",
+      "Downtown Dubai and Palm Jumeirah apartments sit closer to 5%. You're paying for the location.",
+      "Compare net rental yield, not the brochure figure. Service charges and empty months eat into rent.",
+      "Look at what's being built nearby, because new apartments will compete for your tenants.",
+    ],
     sections: [
       {
         heading: "What are rental yields by area in Dubai in 2026?",
@@ -597,6 +622,12 @@ export const INSIGHTS: Insight[] = [
       "Glass office buildings with the note: 9% UAE corporate tax on taxable profits above AED 375,000",
     ],
     related: ["buying-property-in-dubai", "best-areas-to-invest-in-dubai-2026", "trust-in-dubai-real-estate"],
+    takeaways: [
+      "Individual investors pay no annual property tax in Dubai, and no UAE income tax on rent from a home they own personally.",
+      "Tax-free doesn't mean cost-free. Buyers still pay the 4% DLD transfer fee, then service charges every year.",
+      "The 9% UAE corporate tax is aimed at businesses, so get advice before buying through a company.",
+      "Your home country may still tax your Dubai rental income. Ask an adviser there first.",
+    ],
     sections: [
       {
         heading: "Is there property tax in Dubai for foreign investors?",
@@ -686,6 +717,12 @@ export const INSIGHTS: Insight[] = [
       "Hands drawing a building plan with the note: 5% is held back by the escrow agent until one year after units are registered",
     ],
     related: ["buying-property-in-dubai", "trust-in-dubai-real-estate", "dubai-golden-visa-through-property", "dubai-mortgage-non-residents"],
+    takeaways: [
+      "Before you reserve an off-plan property in Dubai, confirm the project is registered on Oqood, the DLD's system.",
+      "The escrow account number should be identical in your contract, the Oqood registration and the DLD project record.",
+      "Escrow protects your money, not your move-in date. Check whether the developer delivered past projects on time.",
+      "If a promise isn't in the sale and purchase agreement (SPA), treat it as never made.",
+    ],
     sections: [
       {
         heading: "Why does an off-plan developer need checking in Dubai?",
@@ -813,6 +850,12 @@ export const INSIGHTS: Insight[] = [
       "Apartment living room with a one-bedroom Dubai Marina example: price AED 1,950,000, deposit AED 390,000 and DLD fee AED 78,000",
     ],
     related: ["buying-property-in-dubai", "dubai-mortgage-non-residents", "dubai-golden-visa-through-property", "best-areas-to-invest-in-dubai-2026"],
+    takeaways: [
+      "New to Dubai and unsure how long you'll stay? Rent first.",
+      "Renting in Dubai usually means having 20% to 30% of the annual rent ready upfront, according to JobX.",
+      "Buying a home in Dubai takes far more cash. Plan for a deposit of at least 20%, plus fees.",
+      "Buying doesn't always beat renting in the early years. Run the numbers on your own plans.",
+    ],
     sections: [
       {
         heading: "Should you rent or buy when you first move to Dubai?",
@@ -937,6 +980,12 @@ export const INSIGHTS: Insight[] = [
       "Downtown Dubai with the note: fixed mortgage rates for non-residents of 4.5% to 6% a year, according to Property Finder",
     ],
     related: ["buying-property-in-dubai", "off-plan-developer-check-dubai", "dubai-property-tax-for-foreign-investors", "rent-or-buy-in-dubai"],
+    takeaways: [
+      "Non-residents can get a mortgage in Dubai without UAE residency, but should expect a bigger deposit than residents.",
+      "Non-residents can typically borrow up to 60% of the price on ready homes and 50% on off-plan, according to Westgate.",
+      "Limits, rates and loan terms vary by bank, so a refusal from one isn't the final word.",
+      "Compare written mortgage offers on the same price, term and fees.",
+    ],
     sections: [
       {
         heading: "Can non-residents get a mortgage in Dubai?",

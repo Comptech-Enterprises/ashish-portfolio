@@ -6,7 +6,7 @@ const blogJsonLd = {
   "@context": "https://schema.org",
   "@type": "Blog",
   name: "Advisory Insights",
-  url: `${SITE_URL}/#insights`,
+  url: `${SITE_URL}/insights`,
   author: { "@type": "Person", name: INSIGHT_AUTHOR.name },
   blogPost: INSIGHTS.map((i) => ({
     "@type": "BlogPosting",

@@ -56,6 +56,6 @@ Downtown Dubai, Dubai Marina, Palm Jumeirah, Business Bay, Jumeirah Village Circ
 
 - [Sitemap](https://ashishlalwani.com/sitemap.xml)
 - [Homepage FAQ](https://ashishlalwani.com/#faq): who Ashish Lalwani is, how to book a private consultation, rental yields and what VIBGYOR Real Estate is
-- [Advisory Insights index](https://ashishlalwani.com/#insights)
+- [Advisory Insights index](https://ashishlalwani.com/insights)
 
 The guides are general information, not financial, legal or tax advice.
