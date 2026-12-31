@@ -592,8 +592,10 @@ html[data-ready] .loader{pointer-events:none}
 .article__table thead th{background:rgba(183,155,111,.12);color:var(--text);font-weight:700}
 .article__table tbody th{color:var(--text);font-weight:600}
 .article__table tbody tr:last-child>*{border-bottom:0}
-.article__glance table{min-width:0}
-.article__glance tbody th{width:26%}
+.article__takeaways{margin-bottom:24px;padding:24px 28px;border:1px solid rgba(183,155,111,.25);border-radius:24px;background:#fff}
+.article__takeaways h2{margin-bottom:14px;font-family:var(--serif);font-weight:600;font-size:1.6rem;line-height:1.2}
+.article__takeaways li{position:relative;padding-left:32px;font-size:1.02rem;line-height:1.65;color:rgba(0,0,0,.78);overflow-wrap:break-word}
+.article__takeaways li+li{margin-top:10px}
 .article__note{margin-top:clamp(40px,6vw,64px);padding:28px;border:1px solid rgba(183,155,111,.25);border-radius:24px;background:#fff;font-size:.92rem;color:rgba(0,0,0,.72)}
 .article__note a{color:var(--gold-ink);text-decoration:underline;text-underline-offset:3px}
 .article__note h2{font-size:1.3rem;margin:24px 0 10px}

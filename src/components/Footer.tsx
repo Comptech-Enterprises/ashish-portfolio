@@ -1,3 +1,5 @@
+import Link from "next/link";
+
 /** `base` prefixes in-page anchors so they resolve to the homepage when the footer is used on other routes. */
 export default function Footer({ base = "" }: { base?: string }) {
   const currentYear = new Date().getFullYear();
@@ -72,7 +74,7 @@ export default function Footer({ base = "" }: { base?: string }) {
               <li><a href={`${base}#search`}>Ask AshishGPT</a></li>
               <li><a href={`${base}#dubai-it`}>Dubai IT</a></li>
               <li><a href={`${base}#community`}>Market Walkthroughs</a></li>
-              <li><a href={`${base}#insights`}>Advisory Insights</a></li>
+              <li><Link href="/insights">Advisory Insights</Link></li>
               <li><a href={`${base}#faq`}>FAQs</a></li>
               <li><a href={`${base}#contact`}>Direct Contact</a></li>
             </ul>

@@ -174,37 +174,14 @@ export default async function InsightPage({ params }: { params: Promise<Params> 
               <p className="article__lead">{insight.intro}</p>
               {insight.note && <p className="article__caveat">{insight.note}</p>}
 
-              <div className="article__table article__glance">
-                <table>
-                  <thead>
-                    <tr>
-                      <th colSpan={2}>At a glance</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    <tr>
-                      <th scope="row">Category</th>
-                      <td>{insight.category}</td>
-                    </tr>
-                    <tr>
-                      <th scope="row">Published</th>
-                      <td>{formatInsightDate(insight.datePublished)}</td>
-                    </tr>
-                    <tr>
-                      <th scope="row">Last updated</th>
-                      <td>{formatInsightDate(insight.dateModified)}</td>
-                    </tr>
-                    <tr>
-                      <th scope="row">Reading time</th>
-                      <td>{minutes} min read</td>
-                    </tr>
-                    <tr>
-                      <th scope="row">Author</th>
-                      <td>{INSIGHT_AUTHOR.name}, {INSIGHT_AUTHOR.byline}</td>
-                    </tr>
-                  </tbody>
-                </table>
-              </div>
+              <section className="article__takeaways" aria-labelledby="key-takeaways">
+                <h2 id="key-takeaways">Key takeaways</h2>
+                <ul className="article__bullets">
+                  {insight.takeaways.map((takeaway) => (
+                    <li key={takeaway}>{takeaway}</li>
+                  ))}
+                </ul>
+              </section>
 
               <div className="article__body">
                 {insight.sections.map((section, sectionIndex) => {
